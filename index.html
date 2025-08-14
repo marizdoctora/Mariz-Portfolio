@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariz D. Camarines - System Analyst Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .portfolio-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.1) 10px,
+                rgba(255, 255, 255, 0.1) 20px
+            );
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .title {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            height: fit-content;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .section h2 {
+            color: #4facfe;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+        }
+
+        .contact-info i {
+            width: 20px;
+            color: #4facfe;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: scale(1.05);
+        }
+
+        .achievement {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            color: #2d3436;
+        }
+
+        .achievement h3 {
+            margin-bottom: 10px;
+        }
+
+        .project-card {
+            border-left: 4px solid #4facfe;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 {
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+
+        .certificates {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .certificate-item {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4facfe;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 172, 254, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="portfolio-card">
+            <div class="header">
+                <div class="profile-img">
+                    <i class="fas fa-user"></i>
+                </div>
+                <img src="mariz.jpg" class="profile-pic">
+                <h1>Mariz D. Camarines</h1>
+                <div class="title">System Analyst</div>
+            </div>
+
+            <div class="content">
+                <div class="sidebar">
+                    <div class="section">
+                        <h2><i class="fas fa-address-book"></i> Contact</h2>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-phone"></i> 09305766821</li>
+                            <li><i class="fas fa-envelope"></i> marisyadoctora@gmail.com</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Purok Buri, Brgy. Napoles<br>Bago City, Negros Occidental</li>
+                        </ul>
+                        <a href="mailto:marisyadoctora@gmail.com" class="cta-button">
+                            <i class="fas fa-paper-plane"></i> Get In Touch
+                        </a>
+                    </div>
+
+                    <div class="section">
+                        <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                        <div class="achievement">
+                            <h3>Bachelor of Science in Information Technology</h3>
+                            <p><strong>STI West Negros University</strong></p>
+                            <p>2025-2026</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2><i class="fas fa-certificate"></i> Certificates</h2>
+                        <div class="certificates">
+                            <div class="certificate-item">
+                                <strong>Mastering Figma:</strong> Turning Design Concepts into Interactive Prototypes
+                            </div>
+                            <div class="certificate-item">
+                                <strong>Design Principles:</strong> Crafting Effective User Interface
+                            </div>
+                            <div class="certificate-item">
+                                <strong>Modi Mastery:</strong> A Hands-on Workshop in Modular Robotics
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-content">
+                    <div class="section">
+                        <h2><i class="fas fa-user-circle"></i> Profile</h2>
+                        <p>Fresh Bachelor of Science in Information Technology graduate with a strong passion for technology and leadership. Highly motivated, adaptable, and eager to begin a career in the tech industry. Equipped with solid problem-solving skills, a team-oriented mindset, and a willingness to learn and grow. Ready to contribute to organizational success through dedication, clear communication, and continuous improvement.</p>
+                    </div>
+
+                    <div class="section">
+                        <h2><i class="fas fa-cogs"></i> Skills</h2>
+                        <div class="skills-grid">
+                            <div class="skill-item">
+                                <i class="fas fa-chart-line"></i>
+                                <div>System Analysis & Design</div>
+                            </div>
+                            <div class="skill-item">
+                                <i class="fas fa-clipboard-list"></i>
+                                <div>Requirements Gathering</div>
+                            </div>
+                            <div class="skill-item">
+                                <i class="fas fa-project-diagram"></i>
+                                <div>Project Planning & Coordination</div>
+                            </div>
+                            <div class="skill-item">
+                                <i class="fas fa-users"></i>
+                                <div>Leadership Skills</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2><i class="fas fa-trophy"></i> Achievements & Experience</h2>
+                        
+                        <div class="achievement">
+                            <h3><i class="fas fa-medal"></i> Honors Day Silver Awardee</h3>
+                            <p>Recognized for academic excellence and outstanding performance</p>
+                        </div>
+
+                        <div class="project-card">
+                            <h3><i class="fas fa-laptop-code"></i> Capstone Project - System Analyst</h3>
+                            <p>Led the system analysis phase of our capstone project, where I gathered and analyzed system requirements, created comprehensive system diagrams, and collaborated closely with the development team. I ensured that user needs were thoroughly understood and met, while guiding the project from initial planning through to testing phases. This experience strengthened my analytical thinking, communication abilities, and teamwork skills.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scrolling and interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate sections on scroll
+            const sections = document.querySelectorAll('.section');
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+
+            // Add click effect to skill items
+            document.querySelectorAll('.skill-item').forEach(skill => {
+                skill.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
